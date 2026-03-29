@@ -1,0 +1,75 @@
+@baseUrl = http://localhost:8010/api
+
+### 1. Health Check (test server is alive)
+GET http://localhost:8010/actuator/health
+
+### 2. Register User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "name": "Test User",
+  "password": "password123",
+  "confirmPassword": "password123"
+}
+
+### 3. Login (copy token from response)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### 4. Get All Skills (paste your token below)
+GET {{baseUrl}}/skills
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### 5. Create a Skill
+POST {{baseUrl}}/skills
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "name": "Java",
+  "description": "Backend programming",
+  "category": "Programming",
+  "difficultyLevel": "intermediate"
+}
+```
+
+Click **"Send Request"** above each block — responses appear on the right.
+
+---
+
+## Option 2 — Browser (for GET requests only)
+
+Once running, just open these URLs directly in Chrome:
+```
+http://localhost:8010/actuator/health
+http://localhost:8010/api/skills
+http://localhost:8010/api/courses
+```
+
+---
+
+## Option 3 — Postman (most visual)
+
+1. Download Postman from postman.com
+2. Create a new Collection called "SkillGap API"
+3. Add requests one by one using the same URLs above
+4. For authenticated routes, go to the **Authorization tab** → select **Bearer Token** → paste your JWT
+
+---
+
+## The correct testing order
+
+Always follow this sequence — skipping steps will give you errors:
+```
+1. Health check     → confirms server is alive
+2. Register         → creates your user account
+3. Login            → gives you a JWT token
+4. Copy the token   → paste it into all other requests
+5. Test skills/courses/gaps → now these will work
